@@ -55,5 +55,5 @@ purge() {
     "$dir/usr/share/keymaps/sun" \
     "$dir/usr/share/unimaps"
 
-  find "$dir/usr/share" -name 'README*' -type f -delete
+  find "$dir/usr/share" -name 'README*' -type f -exec rm -f {} +
 }
