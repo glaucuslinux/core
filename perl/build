@@ -78,5 +78,5 @@ purge() {
     "$dir/usr/bin/xsubpp" \
     "$dir/usr/bin/zipdetails"
 
-  find "$dir" \( -name '*.e2x' -o -name '*.pod' \) -type f -delete
+  find "$dir" \( -name '*.e2x' -o -name '*.pod' \) -type f -exec rm -f {} +
 }
