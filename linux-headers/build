@@ -28,7 +28,7 @@ build() {
 }
 
 package() {
-  find usr/include ! -name '*.h' -type f -delete
+  find usr/include ! -name '*.h' -type f -exec rm -f {} +
 
   mkdir -p "$dir/usr"
   mv -f usr/include "$dir/usr"
