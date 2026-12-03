@@ -67,5 +67,15 @@ package() {
 purge() {
   rm -fv \
     "$dir/usr/bin/chattr" \
-    "$dir/usr/bin/lsattr"
+    "$dir/usr/bin/dumpe2fs" \
+    "$dir/usr/bin/e2freefrag" \
+    "$dir/usr/bin/e2mmpstatus" \
+    "$dir/usr/bin/e2scrub" \
+    "$dir/usr/bin/e2scrub_all" \
+    "$dir/usr/bin/e2undo" \
+    "$dir/usr/bin/e4crypt" \
+    "$dir/usr/bin/filefrag" \
+    "$dir/usr/bin/logsave" \
+    "$dir/usr/bin/lsattr" \
+    "$dir/usr/bin/mklost+found"
 }
