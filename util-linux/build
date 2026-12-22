@@ -18,40 +18,39 @@ configure() {
         --host="$host"
   fi
 
-  LIBS='-lterminfo' \
-  LDFLAGS="$LDFLAGS -lterminfo" \
   glaucus-configure \
     "$@" \
     --disable-static \
     --enable-pic \
     --disable-symvers \
+    --disable-assert \
     --disable-nls \
     --disable-rpath \
+    --disable-all-programs \
     --disable-asciidoc \
     --disable-poman \
-    --disable-liblastlog2 \
-    --disable-pam-lastlog2 \
-    --disable-setpriv \
-    --enable-fdformat \
-    --enable-tunelp \
-    --enable-line \
-    --disable-raw \
-    --disable-chfn-chsh \
-    --disable-login \
-    --disable-nologin \
-    --disable-su \
-    --disable-runuser \
-    --disable-more \
-    --enable-write \
+    --disable-widechar \
+    --enable-libuuid \
+    --enable-libblkid \
     --disable-bash-completion \
-    --disable-pylibmount \
-    --enable-fs-paths-default=/usr/bin \
-    --enable-usrdir-path \
     --disable-makeinstall-chown \
+    --disable-makeinstall-setuid \
+    --disable-makeinstall-tty-setgid \
+    --without-libiconv-prefix \
+    --without-libintl-prefix \
+    --without-util \
+    --without-udev \
+    --without-ncursesw \
+    --without-ncurses \
+    --without-tinfo \
+    --without-readline \
     --without-cap-ng \
+    --without-libz \
+    --without-libmagic \
+    --without-user \
+    --without-btrfs \
     --without-systemd \
     --without-econf \
-    --with-vendordir=/usr/lib \
     --without-python
 }
 

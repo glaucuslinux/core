@@ -8,6 +8,5 @@
 ver='2.41.3'
 url='https://cdn.kernel.org/pub/linux/utils/util-linux/v2.41/util-linux-2.41.3.tar.xz'
 sum='491a22a8c14cb6764e72a599d64c730b'
-bld='libedit libudev-zero libz netbsd-curses'
 opt='bootstrap'
-lic=''
+lic='BSD-2-Clause BSD-3-Clause BSD-4-Clause-UC EUPL-1.2 GPL-1.0-or-later GPL-2.0-only GPL-2.0-or-later GPL-3.0-or-later ISC LGPL-2.1-or-later MIT Public-Domain'
