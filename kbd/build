@@ -41,10 +41,24 @@ package() {
 
 purge() {
   rm -fRv \
+    "$dir/usr/bin/chvt" \
+    "$dir/usr/bin/deallocvt" \
+    "$dir/usr/bin/dumpkeys" \
+    "$dir/usr/bin/fgconsole" \
+    "$dir/usr/bin/getkeycodes" \
+    "$dir/usr/bin/$nom"* \
     "$dir/usr/bin/loadunimap" \
     "$dir/usr/bin/mapscrn" \
+    "$dir/usr/bin/openvt" \
     "$dir/usr/bin/psf"* \
     "$dir/usr/bin/resizecons" \
+    "$dir/usr/bin/setkeycodes" \
+    "$dir/usr/bin/setleds" \
+    "$dir/usr/bin/setmetamode" \
+    "$dir/usr/bin/setvtrgb" \
+    "$dir/usr/bin/showconsolefont" \
+    "$dir/usr/bin/showkey" \
+    "$dir/usr/bin/unicode"* \
     "$dir/usr/share/consolefonts/partialfonts" \
     "$dir/usr/share/consoletrans" \
     "$dir/usr/share/keymaps/amiga" \
