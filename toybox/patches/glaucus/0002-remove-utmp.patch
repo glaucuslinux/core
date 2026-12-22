@@ -1,0 +1,69 @@
+--- toys/pending/getty.c
++++ toys/pending/getty.c
+@@ -5,7 +5,7 @@
+  *
+  * No Standard.
+ 
+-USE_GETTY(NEWTOY(getty, "<2t#<0H:I:l:f:iwnmLh", TOYFLAG_SBIN))
++USE_GETTY(NEWTOY(getty, "<2t#<0I:l:f:iwnmLh", TOYFLAG_SBIN))
+ 
+ config GETTY
+   bool "getty"
+@@ -25,14 +25,13 @@
+     -l LOGIN  Invoke LOGIN instead of /bin/login
+     -t SEC    Terminate after SEC if no login name is read
+     -I INITSTR  Send INITSTR before anything else
+-    -H HOST    Log HOST into the utmp file as the hostname
+ */
+ 
+ #define FOR_getty
+ #include "toys.h"
+ 
+ GLOBALS(
+-  char *f, *l, *I, *H;
++  char *f, *l, *I;
+   long t;
+ 
+   char *tty_name, buff[128];
+@@ -179,33 +178,6 @@
+   return 1;
+ }
+ 
+-static void utmp_entry(void)
+-{
+-  struct utmpx entry = {.ut_pid = getpid()}, *ep;
+-  int fd;
+-
+-  // We're responsible for ensuring that the utmp file exists.
+-  if (access(_PATH_UTMP, F_OK) && (fd = open(_PATH_UTMP, O_CREAT, 0664)) != -1)
+-    close(fd);
+-
+-  // Find any existing entry.
+-  setutxent();
+-  while ((ep = getutxent()))
+-    if (ep->ut_pid == entry.ut_pid && ep->ut_type >= INIT_PROCESS) break;
+-  if (ep) entry = *ep;
+-  else entry.ut_type = LOGIN_PROCESS;
+-
+-  // Modify.
+-  entry.ut_tv.tv_sec = time(0);
+-  xstrncpy(entry.ut_user, "LOGIN", sizeof(entry.ut_user));
+-  xstrncpy(entry.ut_line, ttyname(0) + strlen("/dev/"), sizeof(entry.ut_line));
+-  if (FLAG(H)) xstrncpy(entry.ut_host, TT.H, sizeof(entry.ut_host));
+-
+-  // Write.
+-  pututxline(&entry);
+-  endutxent();
+-}
+-
+ void getty_main(void)
+ {
+   char ch, *cmd[3] = {TT.l ? : "/bin/login", 0, 0}; // space to add username
+@@ -226,7 +198,6 @@
+   open_tty();
+   termios_init();
+   tcsetpgrp(0, getpid());
+-  utmp_entry();
+   if (FLAG(I)) xputsn(TT.I);
+   if (FLAG(m)) sense_baud();
+   if (FLAG(t)) alarm(TT.t);

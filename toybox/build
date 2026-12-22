@@ -9,6 +9,9 @@ prepare() {
   patch \
     -i "$core/$nom/patches/glaucus/0001-extend-long-iso-format.patch" \
     -p 0
+  patch \
+    -i "$core/$nom/patches/glaucus/0002-remove-utmp.patch" \
+    -p 0
 }
 
 configure() {
@@ -27,38 +30,116 @@ build() {
 package() {
   mkdir -p "$dir/usr/bin"
 
-  for i in \
-  [ \
-  base32 base64 basename bc \
-  cat chattr chgrp chmod chown chroot cksum cmp comm cp cpio cut \
-  date dd df diff dirname du \
-  echo env expand expr \
-  factor false find fmt fold free \
-  getconf grep groups gunzip gzip \
-  head hostid hostname \
-  iconv id insmod install \
-  killall \
-  link ln logname ls lsattr lsmod lspci lsusb \
-  md5sum mkdir mkfifo mknod mktemp modinfo modprobe mv \
-  nice nl nohup nproc \
-  od \
-  paste patch pgrep pidof pkill pmap printenv printf ps pwd pwdx \
-  readlink realpath rm rmdir rmmod \
-  sed seq sha1sum sha224sum sha256sum sha384sum sha512sum shred shuf sleep \
-  sort split stat stty su sync sysctl \
-  tac tail tee test time timeout touch tr true truncate tsort tty \
-  uname uniq unlink uptime \
-  vmstat \
-  w watch wc which who whoami \
-  xargs \
-  yes \
-  zcat; do
-    ln -fs "$nom" "$dir/usr/bin/$i"
-  done
+  if [ -n "${bootstrap-}" ]; then
+    # bc
+    ln -fs "$nom" "$dir/usr/bin/bc"
 
-  # for i in $(./"$nom"); do
-  #   ln -fs "$nom" "$dir/usr/bin/$i"
-  # done
+    # bzip2
+    ln -fs "$nom" "$dir/usr/bin/bunzip2"
+    ln -fs "$nom" "$dir/usr/bin/bzcat"
+
+    # coreutils
+    for i in \
+    [ arch base32 base64 basename cat chgrp chmod chown chroot cksum comm cp \
+    cut date dd df dirname du echo env expand expr false fold groups head id \
+    install ln logname ls md5sum mkdir mkfifo mknod mktemp mv nice nl nohup \
+    nproc od paste printenv printf pwd readlink realpath rm rmdir seq sha1sum \
+    sha224sum sha256sum sha384sum sha512sum shred shuf sleep sort split stat \
+    stty sync tac tail tee test timeout touch tr true truncate tsort tty uname \
+    uniq wc whoami yes; do
+      ln -fs "$nom" "$dir/usr/bin/$i"
+    done
+
+    # diffutils
+    ln -fs "$nom" "$dir/usr/bin/cmp"
+    ln -fs "$nom" "$dir/usr/bin/diff"
+
+    # e2fsprogs
+    ln -fs "$nom" "$dir/usr/bin/chattr"
+    ln -fs "$nom" "$dir/usr/bin/lsattr"
+
+    # findutils
+    ln -fs "$nom" "$dir/usr/bin/find"
+    ln -fs "$nom" "$dir/usr/bin/xargs"
+
+    # grep
+    ln -fs "$nom" "$dir/usr/bin/grep"
+
+    # gzip
+    for i in \
+    gzip gunzip zcat; do
+      ln -fs "$nom" "$dir/usr/bin/$i"
+    done
+
+    # kbd
+    for i in \
+    chvt deallocvt openvt; do
+      ln -fs "$nom" "$dir/usr/bin/$i"
+    done
+
+    # kmod
+    for i in \
+    insmod lsmod modinfo modprobe rmmod; do
+      ln -fs "$nom" "$dir/usr/bin/$i"
+    done
+
+    # libarchive
+    ln -fs "$nom" "$dir/usr/bin/cpio"
+
+    # parted
+    ln -fs "$nom" "$dir/usr/bin/partprobe"
+
+    # patch
+    ln -fs "$nom" "$dir/usr/bin/patch"
+
+    # pciutils
+    ln -fs "$nom" "$dir/usr/bin/lspci"
+
+    # procps
+    for i in \
+    free kill pgrep pidof pkill pmap ps sysctl top uptime vmstat watch; do
+      ln -fs "$nom" "$dir/usr/bin/$i"
+    done
+
+    # psmisc
+    ln -fs "$nom" "$dir/usr/bin/killall"
+
+    # sed
+    ln -fs "$nom" "$dir/usr/bin/sed"
+
+    # shadow
+    for i in \
+    chsh groupadd groupdel login nologin passwd su useradd userdel; do
+      ln -fs "$nom" "$dir/usr/bin/$i"
+    done
+
+    # sysvinit
+    ln -fs "$nom" "$dir/usr/bin/killall5"
+
+    # usbutils
+    ln -fs "$nom" "$dir/usr/bin/lsusb"
+
+    # util-linux
+    for i in \
+    blkdiscard blkid blockdev cal chrt dmesg eject fallocate flock getopt getty \
+    hwclock ionice iorenice logger losetup mcookie mkswap mount mountpoint \
+    rfkill setsid swapoff swapon switch_root taskset umount uuidgen; do
+      ln -fs "$nom" "$dir/usr/bin/$i"
+    done
+
+    # which
+    ln -fs "$nom" "$dir/usr/bin/which"
+
+    # other
+    for i in \
+    getconf hostname iconv time; do
+      ln -fs "$nom" "$dir/usr/bin/$i"
+    done
+  else
+    for i in $(./"$nom"); do
+      ln -fs "$nom" "$dir/usr/bin/$i"
+    done
+  fi
 
   mv -f "$nom" "$dir/usr/bin"
 }
