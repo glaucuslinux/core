@@ -5,4 +5,4 @@
 # License, v. 2.0. If a copy of the MPL was not distributed with this
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
-run='bzip2 execline expat file finit fping fs iproute2 less libarchive libcap libedit libressl libudev-zero libz linux-lts lz4 mdevd musl netbsd-curses rad skalibs toybox util-linux xxhash xz yash zstd'
+run='bzip2 execline expat file finit fping fs less libarchive libcap libedit libressl libudev-zero libz linux-lts lz4 mdevd musl netbsd-curses rad skalibs toybox util-linux xxhash xz yash zstd'
