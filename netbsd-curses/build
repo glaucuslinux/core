@@ -24,3 +24,9 @@ package() {
 
   chmod 755 "$dir/usr/lib/lib"*.so
 }
+
+purge() {
+  rm -fv \
+    "$dir/usr/bin/infocmp" \
+    "$dir/usr/bin/tabs"
+}
