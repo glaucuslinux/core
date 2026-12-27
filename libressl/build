@@ -23,7 +23,6 @@ configure() {
     --enable-pic \
     --disable-static \
     --disable-tests \
-    --enable-nc \
     --with-openssldir=/etc/ssl
 }
 
@@ -37,4 +36,8 @@ package() {
     install-strip
 
   ln -fs ../cert.pem "$dir/etc/ssl/certs/ca-certificates.crt"
+}
+
+purge() {
+  rm -fv "$dir/usr/bin/ocspcheck"
 }
