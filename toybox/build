@@ -71,6 +71,12 @@ package() {
       ln -fs "$nom" "$dir/usr/bin/$i"
     done
 
+    # iproute2
+    for i in \
+    brctl ip netstat; do
+      ln -fs "$nom" "$dir/usr/bin/$i"
+    done
+
     # kbd
     for i in \
     chvt deallocvt openvt; do
@@ -85,6 +91,7 @@ package() {
 
     # libarchive
     ln -fs "$nom" "$dir/usr/bin/cpio"
+    ln -fs "$nom" "$dir/usr/bin/tar"
 
     # parted
     ln -fs "$nom" "$dir/usr/bin/partprobe"
@@ -94,6 +101,9 @@ package() {
 
     # pciutils
     ln -fs "$nom" "$dir/usr/bin/lspci"
+
+    # iputils
+    ln -fs "$nom" "$dir/usr/bin/ping"
 
     # procps
     for i in \
@@ -132,7 +142,7 @@ package() {
 
     # other
     for i in \
-    getconf hostname iconv time; do
+    getconf hostname iconv iotop time; do
       ln -fs "$nom" "$dir/usr/bin/$i"
     done
   else
