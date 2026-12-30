@@ -30,34 +30,27 @@ build() {
 package() {
   mkdir -p "$dir/usr/bin"
 
-  if [ -n "${bootstrap-}" ]; then
-    for i in \
-    [ acpi addgroup adduser arch base32 base64 basename bc blkdiscard blkid \
-    blockdev bunzip2 bzcat cal cat chattr chgrp chmod chown chroot chrt chsh \
-    chvt cksum cmp comm cp cpio crc32 csplit cut date dd deallocvt delgroup \
-    deluser df dhcp dhcp6 diff dirname dmesg dnsdomainname du echo egrep eject \
-    env expand expr fallocate false fdisk fgrep file find flock fmt fold free \
-    fsck fsfreeze fstype fsync getconf getopt getty grep groupadd groupdel \
-    groups gunzip gzip head host hostid hostname hwclock iconv id ifconfig \
-    insmod install ionice iorenice iotop kill killall killall5 ln logger login \
-    logname losetup ls lsattr lsmod lsof lspci lsusb mcookie md5sum mkdir \
-    mkfifo mknod mkpasswd mkswap mktemp modinfo modprobe mount mountpoint \
-    mv netstat nice nl nohup nologin nproc od openvt partprobe passwd paste \
-    patch pgrep pidof ping ping6 pivot_root pkill pmap printenv printf \
-    prlimit ps pwd pwdx pwgen readelf readlink realpath renice rev rfkill rm \
-    rmdir rmmod rtcwake sed seq setsid sha1sum sha224sum sha256sum sha384sum \
-    sha512sum shuf sleep sort split stat strace strings stty su swapoff swapon \
-    switch_root sync sysctl tac tail tar taskset tee test time timeout top \
-    touch tr true truncate ts tsort tty uclampset ulimit umount uname uniq \
-    uptime useradd userdel uuidgen vmstat watch wc which whoami xargs xxd yes \
-    zcat; do
-      ln -fs "$nom" "$dir/usr/bin/$i"
-    done
-  else
-    for i in $(./"$nom"); do
-      ln -fs "$nom" "$dir/usr/bin/$i"
-    done
-  fi
+  for i in \
+  [ acpi addgroup adduser arch base32 base64 basename bc blkdiscard blkid \
+  blockdev bunzip2 bzcat cal cat chattr chgrp chmod chown chroot chrt chsh \
+  chvt cksum cmp comm cp cpio crc32 csplit cut date dd deallocvt delgroup \
+  deluser df dhcp dhcp6 diff dirname dmesg dnsdomainname du echo egrep eject \
+  env expand expr fallocate false fdisk fgrep file find flock fmt fold free \
+  fsck fsfreeze fstype fsync getconf getopt getty grep groupadd groupdel \
+  groups gunzip gzip head host hostid hostname hwclock iconv id ifconfig \
+  insmod install ionice iorenice iotop kill killall killall5 ln logger login \
+  logname losetup ls lsattr lsmod lsof lspci lsusb mcookie md5sum mkdir mkfifo \
+  mknod mkpasswd mkswap mktemp modinfo modprobe mount mountpoint mv netstat \
+  nice nl nohup nologin nproc od openvt partprobe passwd paste patch pgrep \
+  pidof ping ping6 pivot_root pkill pmap printenv printf prlimit ps pwd pwdx \
+  pwgen readelf readlink realpath renice rev rfkill rm rmdir rmmod rtcwake sed \
+  seq setsid sha1sum sha224sum sha256sum sha384sum sha512sum shuf sleep sort \
+  split stat strace strings stty su swapoff swapon switch_root sync sysctl tac \
+  tail tar taskset tee test time timeout top touch tr true truncate ts tsort \
+  tty uclampset ulimit umount uname uniq uptime useradd userdel uuidgen vmstat \
+  watch wc which whoami xargs xxd yes zcat; do
+    ln -fs "$nom" "$dir/usr/bin/$i"
+  done
 
   mv -f "$nom" "$dir/usr/bin"
 }
