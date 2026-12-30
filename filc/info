@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: Copyright (c) 2018-2026 Firas Khana
+# SPDX-License-Identifier: MPL-2.0
+
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+
+ver='0.687'
+url='https://github.com/pizlonator/fil-c/releases/download/v0.687/filc-0.687-linux-x86_64.tar.xz'
+sum='10a19f976c818fab2efffdc18d95a648'
+run='linux-headers'
+lic='Apache-2.0 BSD-2-Clause MIT'
