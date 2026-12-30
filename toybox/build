@@ -31,118 +31,26 @@ package() {
   mkdir -p "$dir/usr/bin"
 
   if [ -n "${bootstrap-}" ]; then
-    # bc
-    ln -fs "$nom" "$dir/usr/bin/bc"
-
-    # bzip2
-    ln -fs "$nom" "$dir/usr/bin/bunzip2"
-    ln -fs "$nom" "$dir/usr/bin/bzcat"
-
-    # coreutils
     for i in \
-    [ arch base32 base64 basename cat chgrp chmod chown chroot cksum comm cp \
-    cut date dd df dirname du echo env expand expr false fold groups head id \
-    install ln logname ls md5sum mkdir mkfifo mknod mktemp mv nice nl nohup \
-    nproc od paste printenv printf pwd readlink realpath rm rmdir seq sha1sum \
-    sha224sum sha256sum sha384sum sha512sum shred shuf sleep sort split stat \
-    stty sync tac tail tee test timeout touch tr true truncate tsort tty uname \
-    uniq wc whoami yes; do
-      ln -fs "$nom" "$dir/usr/bin/$i"
-    done
-
-    # diffutils
-    ln -fs "$nom" "$dir/usr/bin/cmp"
-    ln -fs "$nom" "$dir/usr/bin/diff"
-
-    # e2fsprogs
-    ln -fs "$nom" "$dir/usr/bin/chattr"
-    ln -fs "$nom" "$dir/usr/bin/lsattr"
-
-    # findutils
-    ln -fs "$nom" "$dir/usr/bin/find"
-    ln -fs "$nom" "$dir/usr/bin/xargs"
-
-    # grep
-    ln -fs "$nom" "$dir/usr/bin/grep"
-
-    # gzip
-    for i in \
-    gzip gunzip zcat; do
-      ln -fs "$nom" "$dir/usr/bin/$i"
-    done
-
-    # iproute2
-    for i in \
-    brctl ip netstat; do
-      ln -fs "$nom" "$dir/usr/bin/$i"
-    done
-
-    # kbd
-    for i in \
-    chvt deallocvt openvt; do
-      ln -fs "$nom" "$dir/usr/bin/$i"
-    done
-
-    # kmod
-    for i in \
-    insmod lsmod modinfo modprobe rmmod; do
-      ln -fs "$nom" "$dir/usr/bin/$i"
-    done
-
-    # libarchive
-    ln -fs "$nom" "$dir/usr/bin/cpio"
-    ln -fs "$nom" "$dir/usr/bin/tar"
-
-    # parted
-    ln -fs "$nom" "$dir/usr/bin/partprobe"
-
-    # patch
-    ln -fs "$nom" "$dir/usr/bin/patch"
-
-    # pciutils
-    ln -fs "$nom" "$dir/usr/bin/lspci"
-
-    # iputils
-    ln -fs "$nom" "$dir/usr/bin/ping"
-
-    # procps
-    for i in \
-    free kill pgrep pidof pkill pmap ps sysctl top uptime vmstat watch; do
-      ln -fs "$nom" "$dir/usr/bin/$i"
-    done
-
-    # psmisc
-    ln -fs "$nom" "$dir/usr/bin/killall"
-
-    # sed
-    ln -fs "$nom" "$dir/usr/bin/sed"
-
-    # shadow
-    for i in \
-    chsh groupadd groupdel login nologin passwd su useradd userdel; do
-      ln -fs "$nom" "$dir/usr/bin/$i"
-    done
-
-    # sysvinit
-    ln -fs "$nom" "$dir/usr/bin/killall5"
-
-    # usbutils
-    ln -fs "$nom" "$dir/usr/bin/lsusb"
-
-    # util-linux
-    for i in \
-    blkdiscard blkid blockdev cal chrt dmesg eject fallocate flock getopt getty \
-    hwclock ionice iorenice logger losetup mcookie mkswap mount mountpoint \
-    rfkill setsid swapoff swapon switch_root taskset umount uuidgen; do
-      ln -fs "$nom" "$dir/usr/bin/$i"
-    done
-
-    # which
-    ln -fs "$nom" "$dir/usr/bin/which"
-
-    # other
-    for i in \
-    getconf hostname iconv iotop time; do
+    [ acpi addgroup adduser arch base32 base64 basename bc blkdiscard blkid \
+    blockdev bunzip2 bzcat cal cat chattr chgrp chmod chown chroot chrt chsh \
+    chvt cksum cmp comm cp cpio crc32 csplit cut date dd deallocvt delgroup \
+    deluser df dhcp dhcp6 diff dirname dmesg dnsdomainname du echo egrep eject \
+    env expand expr fallocate false fdisk fgrep file find flock fmt fold free \
+    fsck fsfreeze fstype fsync getconf getopt getty grep groupadd groupdel \
+    groups gunzip gzip head host hostid hostname hwclock iconv id ifconfig \
+    insmod install ionice iorenice iotop kill killall killall5 ln logger login \
+    logname losetup ls lsattr lsmod lsof lspci lsusb mcookie md5sum mkdir \
+    mkfifo mknod mkpasswd mkswap mktemp modinfo modprobe mount mountpoint \
+    mv netstat nice nl nohup nologin nproc od openvt partprobe passwd paste \
+    patch pgrep pidof ping ping6 pivot_root pkill pmap printenv printf \
+    prlimit ps pwd pwdx pwgen readelf readlink realpath renice rev rfkill rm \
+    rmdir rmmod rtcwake sed seq setsid sha1sum sha224sum sha256sum sha384sum \
+    sha512sum shuf sleep sort split stat strace strings stty su swapoff swapon \
+    switch_root sync sysctl tac tail tar taskset tee test time timeout top \
+    touch tr true truncate ts tsort tty uclampset ulimit umount uname uniq \
+    uptime useradd userdel uuidgen vmstat watch wc which whoami xargs xxd yes \
+    zcat; do
       ln -fs "$nom" "$dir/usr/bin/$i"
     done
   else
