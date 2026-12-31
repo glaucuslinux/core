@@ -29,7 +29,6 @@ package() {
   if [ -n "${bootstrap-}" ]; then
     sed \
       -e "s|$nom-crt-path=.*\\\\|$nom-crt-path=\"$cross/usr/lib\" \\\\|" \
-      -e "s|$nom-dynamic-linker=.*\\\\|$nom-dynamic-linker=\"$cross/usr/lib/ld-fil1-x86_64.so\" \\\\|" \
       -e "s|$nom-include=.*\\\\|$nom-include=\"$cross/usr/include\" \\\\|" \
       -e "s|$nom-os-include=.*\\\\|$nom-os-include=\"$cross/usr/include\" \\\\|" \
       -e "s|$nom-resource-dir=.*\\\\|$nom-resource-dir=\"$cross/\" \\\\|" \
