@@ -34,10 +34,25 @@ package() {
   cp -fPpR build/include/* "$@/usr/include"
   cp -fPpR build/lib/* "$@/usr/lib"
 
-  cp -fPp pizfix/bin/* "$dir/usr/bin"
+  cp -fPp pizfix/bin/minilute "$dir/usr/bin"
   cp -fPpR \
     pizfix/include/* \
     pizfix/stdfil-include/* \
     "$dir/usr/include"
   cp -fPpR pizfix/lib/* "$dir/usr/lib"
+
+  if [ -n "${bootstrap-}" ]; then
+    patchelf --set-rpath "$dir/usr/lib" \
+      "$dir/usr/lib/libc.so" \
+      "$dir/usr/lib/libpizlo.so" \
+      "$dir/usr/lib/libc++.so.1.0" \
+      "$dir/usr/lib/libc++abi.so.1.0" \
+      "$dir/usr/bin/minilute"
+
+    patchelf --set-interpreter "$dir/usr/lib/ld-fil1-x86_64.so" "$dir/usr/bin/minilute"
+
+    sed \
+      "1s|.*|#!$dir/usr/bin/minilute|" \
+      "$tmp/$nom/$nom-$ver-linux-x86_64/pizfix/bin/sarcasm" > "$dir/usr/bin/sarcasm"
+  fi
 }
