@@ -28,18 +28,22 @@ package() {
 
   if [ -n "${bootstrap-}" ]; then
     sed \
-      -e "s|$nom-crt-path=.*|$nom-crt-path=\"$cross/usr/lib\"|" \
-      -e "s|$nom-dynamic-linker=.*|$nom-dynamic-linker=\"$cross/usr/lib/ld-fil1-x86_64.so\"|" \
-      -e "s|$nom-include=.*|$nom-include=\"$cross/usr/include\"|" \
-      -e "s|$nom-os-include=.*|$nom-os-include=\"$cross/usr/include\"|" \
-      -e "s|$nom-resource-dir=.*|$nom-resource-dir=\"$cross/\"|" \
-      -e "s|$nom-stdfil-include=.*|$nom-stdfil-include=\"$cross/usr/include\"|" \
+      -e "s|$nom-crt-path=.*\\\\|$nom-crt-path=\"$cross/usr/lib\" \\\\|" \
+      -e "s|$nom-dynamic-linker=.*\\\\|$nom-dynamic-linker=\"$cross/usr/lib/ld-fil1-x86_64.so\" \\\\|" \
+      -e "s|$nom-include=.*\\\\|$nom-include=\"$cross/usr/include\" \\\\|" \
+      -e "s|$nom-os-include=.*\\\\|$nom-os-include=\"$cross/usr/include\" \\\\|" \
+      -e "s|$nom-resource-dir=.*\\\\|$nom-resource-dir=\"$cross/\" \\\\|" \
+      -e "s|$nom-stdfil-include=.*\\\\|$nom-stdfil-include=\"$cross/usr/include\" \\\\|" \
       "$core/$nom/files/${nom}c" > "$@/usr/bin/${nom}c"
   else
     cp -fPp "$core/$nom/files/${nom}c" "$dir/usr/bin"
   fi
 
   sed 's/clang/&++/' "$@/usr/bin/${nom}c" > "$@/usr/bin/fil++"
+
+  chmod 755 \
+    "$@/usr/bin/fil++" \
+    "$@/usr/bin/${nom}c"
 
   cp -fPpR build/include/* "$@/usr/include"
   cp -fPpR build/lib/* "$@/usr/lib"
