@@ -23,18 +23,28 @@ package() {
     "$@/usr/include" \
     "$@/usr/lib"
 
-  cp -fPp build/bin/clang-20 "$@/usr/bin"
+  cp -fPp build/bin/clang-20 "$@/usr/bin/clang"
+  ln -fs clang "$@/usr/bin/clang++"
 
-  for i in \
-  clang clang++ fil++ "${nom}c" \
-  ; do
-    ln -fs clang-20 "$@/usr/bin/$i"
-  done
+  if [ -n "${bootstrap-}" ]; then
+    sed \
+      -e "s|$nom-crt-path=.*|$nom-crt-path=\"$cross/usr/lib\"|" \
+      -e "s|$nom-dynamic-linker=.*|$nom-dynamic-linker=\"$cross/usr/lib/ld-fil1-x86_64.so\"|" \
+      -e "s|$nom-include=.*|$nom-include=\"$cross/usr/include\"|" \
+      -e "s|$nom-os-include=.*|$nom-os-include=\"$cross/usr/include\"|" \
+      -e "s|$nom-resource-dir=.*|$nom-resource-dir=\"$cross/\"|" \
+      -e "s|$nom-stdfil-include=.*|$nom-stdfil-include=\"$cross/usr/include\"|" \
+      "$core/$nom/files/${nom}c" > "$@/usr/bin/${nom}c"
+  else
+    cp -fPp "$core/$nom/files/${nom}c" "$dir/usr/bin"
+  fi
+
+  sed 's/clang/&++/' "$@/usr/bin/${nom}c" > "$@/usr/bin/fil++"
 
   cp -fPpR build/include/* "$@/usr/include"
   cp -fPpR build/lib/* "$@/usr/lib"
 
-  cp -fPp pizfix/bin/minilute "$dir/usr/bin"
+  cp -fPp pizfix/bin/* "$dir/usr/bin"
   cp -fPpR \
     pizfix/include/* \
     pizfix/stdfil-include/* \
