@@ -12,6 +12,10 @@ prepare() {
   patch \
     -i "$core/$nom/patches/glaucus/0002-remove-utmp.patch" \
     -p 0
+
+  patch \
+    -i "$core/$nom/patches/pizlonator/0001-remove-vfork.patch" \
+    -p 0
 }
 
 configure() {
