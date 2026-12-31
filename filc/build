@@ -5,11 +5,39 @@
 # License, v. 2.0. If a copy of the MPL was not distributed with this
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
-package() {
-  mkdir -p "$dir/opt/filc"
+prepare() {
+  cd "$tmp/$nom/$nom-$ver-linux-x86_64"
+}
 
-  mv -f \
-    "$tmp/$nom/filc-$ver-linux-x86_64/build" \
-    "$tmp/$nom/filc-$ver-linux-x86_64/pizfix" \
-    "$dir/opt/filc"
+package() {
+  if [ -n "${bootstrap-}" ]; then
+    set -- \
+        "$toolchain"
+  else
+    set -- \
+        "$dir"
+  fi
+
+  mkdir -p \
+    "$@/usr/bin" \
+    "$@/usr/include" \
+    "$@/usr/lib"
+
+  cp -fPp build/bin/clang-20 "$@/usr/bin"
+
+  for i in \
+  clang clang++ fil++ "${nom}c" \
+  ; do
+    ln -fs clang-20 "$@/usr/bin/$i"
+  done
+
+  cp -fPpR build/include/* "$@/usr/include"
+  cp -fPpR build/lib/* "$@/usr/lib"
+
+  cp -fPp pizfix/bin/* "$dir/usr/bin"
+  cp -fPpR \
+    pizfix/include/* \
+    pizfix/stdfil-include/* \
+    "$dir/usr/include"
+  cp -fPpR pizfix/lib/* "$dir/usr/lib"
 }
