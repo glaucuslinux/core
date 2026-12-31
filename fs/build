@@ -14,6 +14,7 @@ package() {
     "$dir/mnt" \
     "$dir/run" \
     "$dir/usr/bin" \
+    "$dir/usr/include" \
     "$dir/usr/lib/pkgconfig" \
     "$dir/usr/share" \
     "$dir/var/cache/rad/pkg" \
