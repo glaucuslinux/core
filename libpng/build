@@ -38,7 +38,7 @@ package() {
     png2pnm \
     pnm2png
 
-  mv -f \
+  cp -fPp \
     contrib/pngminus/png2pnm \
     contrib/pngminus/pnm2png \
     "$dir/usr/bin"
