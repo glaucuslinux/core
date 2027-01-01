@@ -52,5 +52,5 @@ package() {
     ln -fs "$nom" "$dir/usr/bin/$i"
   done
 
-  mv -f "$nom" "$dir/usr/bin"
+  cp -fPp "$nom" "$dir/usr/bin"
 }
