@@ -20,6 +20,6 @@ build() {
 
 package() {
   mkdir -p "$dir/usr/bin"
-  mv -f vi "$dir/usr/bin/$nom"
+  cp -fPp vi "$dir/usr/bin/$nom"
   ln -fs "$nom" "$dir/usr/bin/vi"
 }
