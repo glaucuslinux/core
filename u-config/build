@@ -15,7 +15,7 @@ build() {
 
 package() {
   mkdir -p "$dir/usr/bin"
-  mv -f pkg-config-linux-amd64 "$dir/usr/bin/$nom"
+  cp -fPp pkg-config-linux-amd64 "$dir/usr/bin/$nom"
   ln -fs "$nom" "$dir/usr/bin/pkg-config"
   ln -fs "$nom" "$dir/usr/bin/$target-pkg-config"
 
