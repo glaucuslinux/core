@@ -23,7 +23,7 @@ build() {
 
 package() {
   mkdir -p "$dir/usr/bin"
-  mv -f "$nom" "$dir/usr/bin"
+  cp -fPp "$nom" "$dir/usr/bin"
   ln -fs "$nom" "$dir/usr/bin/bison"
   ln -fs "$nom" "$dir/usr/bin/yacc"
 }
