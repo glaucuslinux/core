@@ -14,5 +14,5 @@ build() {
 
 package() {
   mkdir -p "$dir/usr/bin"
-  mv -f "src/$nom" "$dir/usr/bin"
+  cp -fPp "src/$nom" "$dir/usr/bin"
 }
