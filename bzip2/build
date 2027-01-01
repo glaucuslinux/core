@@ -21,9 +21,9 @@ package() {
     "$dir/usr/include" \
     "$dir/usr/lib/pkgconfig"
 
-  mv -f bzlib.h "$dir/usr/include"
+  cp -fPp bzlib.h "$dir/usr/include"
 
-  mv -f "libbz2.so.$ver" "$dir/usr/lib"
+  cp -fPp "libbz2.so.$ver" "$dir/usr/lib"
 
   for i in libbz2.so libbz2.so.1 libbz2.so.1.0; do
     ln -fs "libbz2.so.$ver" "$dir/usr/lib/$i"
