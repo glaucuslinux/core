@@ -10,8 +10,8 @@ package() {
     "$dir/boot" \
     "$dir/usr/lib"
 
-  mv -f "$tmp/$nom/boot/vmlinuz-lts" "$dir/boot/vmlinuz"
-  mv -f "$tmp/$nom/usr/lib/modules" "$dir/usr/lib"
+  cp -fPp "$tmp/$nom/boot/vmlinuz-lts" "$dir/boot/vmlinuz"
+  cp -fPpR "$tmp/$nom/usr/lib/modules" "$dir/usr/lib"
 
   rm -fv "$dir/usr/lib/modules/$ver/kernel-suffix"
 }
