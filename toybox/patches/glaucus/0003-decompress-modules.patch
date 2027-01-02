@@ -1,0 +1,22 @@
+--- toys/other/insmod.c
++++ toys/other/insmod.c
+@@ -29,7 +29,7 @@
+   }
+ 
+   // finit_module doesn't work on stdin, so we fall back to init_module...
+-  rc = syscall(SYS_finit_module, fd, toybuf, 0);
++  rc = syscall(SYS_finit_module, fd, toybuf, 4);
+   if (rc && (fd == 0 || errno == ENOSYS)) {
+     off_t len = 0;
+     char *path = !strcmp(*toys.optargs, "-") ? "/dev/stdin" : *toys.optargs;
+--- toys/pending/modprobe.c
++++ toys/pending/modprobe.c
+@@ -350,7 +350,7 @@
+ // of flags, and don't need to support loading from stdin.
+ static int ins_mod(char *modules, char *flags)
+ {
+-  int fd = xopenro(modules), rc = syscall(__NR_finit_module, fd, flags, 0);
++  int fd = xopenro(modules), rc = syscall(__NR_finit_module, fd, flags, 4);
+ 
+   xclose(fd);
+   return rc;

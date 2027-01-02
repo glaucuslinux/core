@@ -6,12 +6,15 @@
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
 prepare() {
-  patch \
-    -i "$core/$nom/patches/glaucus/0001-extend-long-iso-format.patch" \
-    -p 0
-  patch \
-    -i "$core/$nom/patches/glaucus/0002-remove-utmp.patch" \
-    -p 0
+  for i in \
+  0001-extend-long-iso-format \
+  0002-remove-utmp \
+  0003-decompress-modules \
+  ; do
+    patch \
+      -i "$core/$nom/patches/glaucus/0001-extend-long-iso-format.patch" \
+      -p 0
+  done
 }
 
 configure() {
@@ -48,7 +51,8 @@ package() {
   split stat strace strings stty su swapoff swapon switch_root sync sysctl tac \
   tail tar taskset tee test time timeout top touch tr true truncate ts tsort \
   tty uclampset ulimit umount uname uniq uptime useradd userdel uuidgen vmstat \
-  watch wc which whoami xargs xxd yes zcat; do
+  watch wc which whoami xargs xxd yes zcat \
+  ; do
     ln -fs "$nom" "$dir/usr/bin/$i"
   done
 
