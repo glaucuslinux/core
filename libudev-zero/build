@@ -6,19 +6,27 @@
 # file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
 configure() {
+  set --
+
+  if [ -n "${bootstrap-}" ]; then
+    set -- \
+        --cross-file="$core/muon/files/cross"
+  fi
+
   glaucus-muon \
+    "$@" \
     -Dsymbol-versioning=disabled \
     build
 }
 
 build() {
-  samu \
+  ninja \
     -C build
 }
 
 package() {
   DESTDIR="$dir" \
-  muon \
+  ninja \
     -C build \
     install
 }
