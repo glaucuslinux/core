@@ -63,14 +63,9 @@ package() {
 
   cp -fPp "$core/$nom/files/ldd" "$dir/usr/bin"
   for i in \
-  a2x asciidoc \
-  gtkdocize \
-  help2man \
-  ldconfig \
-  makeinfo \
-  po4a \
-  texi2dvi texi2html texi2pdf \
-  yodl2man; do
+  a2x asciidoc gtkdocize help2man ldconfig makeinfo po4a texi2dvi texi2html \
+  texi2pdf yodl2man \
+  ; do
     cp -fPp "$core/$nom/files/true" "$dir/usr/bin/$i"
   done
 
