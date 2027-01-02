@@ -8,7 +8,7 @@
 prepare() {
   ./bootstrap.sh build-bootstrap
 
-  mv -f "build-bootstrap/$nom-bootstrap" "build-bootstrap/$nom"
+  cp -fPp "build-bootstrap/$nom-bootstrap" "build-bootstrap/$nom"
 }
 
 configure() {
@@ -29,9 +29,9 @@ configure() {
 }
 
 build() {
-  "build-bootstrap/$nom" \
-    -C build \
-    samu
+  PATH="$tmp/$nom/build-bootstrap:$PATH" \
+  "$core/$nom/files/samu" \
+    -C build
 }
 
 package() {
@@ -41,7 +41,6 @@ package() {
     install
 
   cp -fPp \
-    "$core/$nom/files/glaucus-meson" \
     "$core/$nom/files/glaucus-$nom" \
     "$core/$nom/files/samu" \
     "$dir/usr/bin"
